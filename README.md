@@ -13,3 +13,16 @@ Automated phishing triage pipeline built with n8n (self-hosted Community Edition
 - `samples/benign.json`
 - `samples/credential-lure.json`
 - `samples/spoofed-header.json`
+# PhishGuard Triage Workflow (`phishguard-triage-v1`)
+
+An automated phishing triage pipeline built in **n8n** that ingests email metadata via webhook, extracts header and URL heuristics, queries **URLhaus** for threat intelligence, and routes submissions into **HIGH - ESCALATE** or **LOW / REVIEW** verdicts.
+
+## Architecture
+
+```text
+Webhook (POST /phish-triage)
+  └─▶ Normalize (Code / JS)
+        └─▶ HTTP Request (URLhaus API)
+              └─▶ If (OR router)
+                    ├─ true  ─▶ Edit Fields  (HIGH - ESCALATE)
+                    └─ false ─▶ Edit Fields1 (LOW / REVIEW)
