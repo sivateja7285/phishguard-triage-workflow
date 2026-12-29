@@ -16,26 +16,19 @@ An automated phishing triage pipeline built in n8n that ingests sanitized email/
 * samples/credential-lure.json
 * samples/spoofed-header.json
 
+
 ## Architecture
 
+```text
 Webhook (POST /phish-triage)
-└─▶ Normalize (Code / JS)
-└─▶ HTTP Request (URLhaus API)
-└─▶ If (OR router)
-├─ true  ─▶ Edit Fields  (HIGH - ESCALATE)
-└─ false ─▶ Edit Fields1 (LOW / REVIEW)
+  └─▶ Normalize (Code / JS)
+        └─▶ HTTP Request (URLhaus API: [https://urlhaus-api.abuse.ch/v1/url/](https://urlhaus-api.abuse.ch/v1/url/))
+              └─▶ If (OR router)
+                    ├─ true  ─▶ Edit Fields  (HIGH - ESCALATE)
+                    └─ false ─▶ Edit Fields1 (LOW / REVIEW)
+```
 
-## Repository Structure
 
-phishguard-triage-workflow/
-├── workflows/
-│   └── phishguard-triage-v1.json
-├── samples/
-│   ├── benign.json
-│   ├── credential-lure.json
-│   └── spoofed-header.json
-├── .gitignore
-└── README.md
 
 ## Setup & Import (n8n)
 
