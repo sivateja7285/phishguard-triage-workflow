@@ -1,0 +1,7 @@
+{
+  "subject": "Monthly team sync notes",
+  "from": "ops@example.org",
+  "return_path": "ops@example.org",
+  "auth_results": "spf=pass; dkim=pass; dmarc=pass",
+  "urls": ["https://docs.example.org/notes"]
+}
