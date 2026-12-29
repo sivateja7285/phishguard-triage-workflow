@@ -1,0 +1,7 @@
+{
+  "subject": "Urgent wire approval",
+  "from": "CEO <ceo@corp-example.com>",
+  "return_path": "bounce@mailer-temp.xyz",
+  "auth_results": "spf=fail; dkim=pass; dmarc=fail",
+  "urls": ["https://portal-check.example.net/signin"]
+}
